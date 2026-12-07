@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOCKIN Focus Case</title>
+<meta name="description" content="The LOCKIN Focus Case: a hinged cover that closes over your phone screen. Lock in. Tune out.">
+<meta name="theme-color" content="#0b0c0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=71">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150'%3E%3Crect width='100' height='150' rx='18' fill='%23000'/%3E%3Cg fill='none' stroke='%23e6e6e6' stroke-width='9'%3E%3Crect x='9' y='9' width='82' height='10' rx='4'/%3E%3Crect x='9' y='131' width='82' height='10' rx='4'/%3E%3Cpath d='M17 17C17 52 44 62 44 75C44 88 17 98 17 133M83 17C83 52 56 62 56 75C56 88 83 98 83 133'/%3E%3C/g%3E%3Cpath d='M27 44H73C69 57 55 64 50 70C45 64 31 57 27 44Z' fill='%23cfcfcf'/%3E%3Cpath d='M50 104C55 112 69 117 75 125H25C31 117 45 112 50 104Z' fill='%23cfcfcf'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('ready','no-intro')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="c-ring"><b class="c-label"></b></span><span class="c-dot"></span></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Opening sequence: the mark draws, its cover swings shut, the tab clicks, the wordmark rises -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-row">
+    <div class="im"><svg class="hg" viewBox="0 0 100 150" aria-hidden="true"><rect class="hg-bar" x="5" y="5" width="90" height="12" rx="5"/><rect class="hg-bar" x="5" y="133" width="90" height="12" rx="5"/><path class="hg-glass" d="M17 17C17 52 44 62 44 75C44 88 17 98 17 133M83 17C83 52 56 62 56 75C56 88 83 98 83 133"/><path class="hg-top" d="M27 44H73C69 57 55 64 50 70C45 64 31 57 27 44Z"/><path class="hg-bot" d="M50 104C55 112 69 117 75 125H25C31 117 45 112 50 104Z"/><line class="hg-stream" x1="50" y1="72" x2="50" y2="122"/></svg></div>
+    <div class="intro-wm">
+      <p class="intro-word"><span>l</span><span>o</span><span>c</span><span>k</span><span>i</span><span>n</span></p>
+      <p class="intro-cn" lang="zh-Hans">锁定</p>
+    </div>
+  </div>
+  <p class="intro-tag">Lock in. Tune out.</p>
+  <i class="intro-line"></i>
+  <button class="intro-skip" type="button" id="introSkip">Skip</button>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#overview" aria-label="lockin, back to top">
+    <svg class="hg hg-s" viewBox="0 0 100 150" aria-hidden="true"><rect class="hg-bar" x="5" y="5" width="90" height="12" rx="5"/><rect class="hg-bar" x="5" y="133" width="90" height="12" rx="5"/><path class="hg-glass" d="M17 17C17 52 44 62 44 75C44 88 17 98 17 133M83 17C83 52 56 62 56 75C56 88 83 98 83 133"/><path class="hg-top" d="M27 44H73C69 57 55 64 50 70C45 64 31 57 27 44Z"/><path class="hg-bot" d="M50 104C55 112 69 117 75 125H25C31 117 45 112 50 104Z"/><line class="hg-stream" x1="50" y1="72" x2="50" y2="122"/></svg>
+    <span>lockin</span>
+  </a>
+  <ul class="nav-links" id="navlinks">
+    <li class="nav-ind" id="navInd" aria-hidden="true"></li>
+    <li><a href="#inside">Inside</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#moments">Moments</a></li>
+    <li><a href="#explore">3D</a></li>
+    <li><a href="#app">App</a></li>
+    <li><a href="#campaign">Ad</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li class="m-only"><a href="#interest">Register interest</a></li>
+  </ul>
+  <a class="nav-cta" href="#interest">Register interest</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span></button>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section id="overview" aria-label="Overview">
+  <div class="hero" id="hero">
+    <div class="hero-stage">
+      <canvas id="heroCanvas" aria-label="Render of the LOCKIN Focus Case. The cover closes as you scroll." role="img"></canvas>
+      <div class="hero-meta hero-fade">
+        <span>LOCKIN Focus Case</span>
+        <span class="hero-readout" aria-live="polite"><i><b id="heroBar"></b></i><span id="heroAngle">Cover open 120°</span></span>
+      </div>
+      <div class="hero-copy">
+        <h1 class="t-hero"><span class="rise"><span>Lock in.</span></span><span class="rise"><span>Tune out.</span></span></h1>
+        <div class="hero-fade">
+          <p class="lede">A cover for your phone screen. Close it. Get to work.</p>
+          <div class="actions">
+            <a class="btn red" href="#explore"><span>Explore in 3D</span><span class="ar">→</span></a>
+            <a class="btn" href="#how" style="color:#fff"><span>How it works</span></a>
+          </div>
+        </div>
+      </div>
+      <p class="scroll-cue hero-fade" aria-hidden="true"><span>Scroll to close</span><i></i></p>
+    </div>
+  </div>
+</section>
+
+<!-- BIG STATEMENT -->
+<section class="statement blue spot" aria-label="Statement">
+  <p class="stmt-bg" aria-hidden="true" lang="zh-Hans">锁定</p>
+  <p class="stmt" id="stmt">Your phone wants your attention. <em>Close the cover.</em></p>
+</section>
+
+<!-- WORD BAND -->
+<section class="mq" aria-hidden="true">
+  <div class="mq-row" data-dir="-1"><div class="mq-track"><span>Lock in</span><i></i><span class="o">Tune out</span><i></i><span>Lock in</span><i></i><span class="o">Tune out</span><i></i></div></div>
+  <div class="mq-row" data-dir="1"><div class="mq-track"><span class="o">Less scroll</span><i></i><span>More focus</span><i></i><span class="o">Less scroll</span><i></i><span>More focus</span><i></i></div></div>
+</section>
+
+<!-- INSIDE: pinned scroll story -->
+<section class="st" id="inside" aria-labelledby="stTitle">
+  <div class="st-pin">
+    <canvas id="storyCanvas" class="st-canvas" aria-hidden="true"></canvas>
+    <div class="st-copy">
+      <h2 id="stTitle" class="st-kicker">Inside the Focus Case</h2>
+      <ol class="st-chs">
+        <li class="st-ch on"><span class="st-n">01</span><h3>Meet the Focus Case.</h3><p>A slim case. No batteries. No setup.</p></li>
+        <li class="st-ch"><span class="st-n">02</span><h3>A cover that closes.</h3><p>It swings shut over the screen.</p></li>
+        <li class="st-ch"><span class="st-n">03</span><h3>One steel pin.</h3><p>Slide it out. The cover comes off.</p></li>
+        <li class="st-ch"><span class="st-n">04</span><h3>A tab you can always open.</h3><p>Friction, never a lock.</p></li>
+        <li class="st-ch"><span class="st-n">05</span><h3>Six parts.</h3><p>Each one replaceable.</p></li>
+        <li class="st-ch"><span class="st-n">06</span><h3>Closed. Locked in.</h3><p>Now do the work.</p></li>
+      </ol>
+    </div>
+    <div class="st-rail" aria-hidden="true"><b></b></div>
+    <p class="st-note">Concept model · scroll to explore</p>
+  </div>
+</section>
+
+<!-- ZOOM: a framed shot grows to full screen -->
+<section class="zm" id="zoom" aria-label="The Focus Case, closed">
+  <div class="zm-pin">
+    <div class="zm-frame"><img data-shot="0" alt="LOCKIN Focus Case closed, concept render" width="900" height="900"></div>
+    <p class="zm-word" aria-hidden="true"><span>Close</span><span>it.</span></p>
+  </div>
+</section>
+
+<!-- DESIGN -->
+<section class="band graphite" id="design">
+  <div class="wrap split wide-r mid">
+    <div>
+      <p class="label">Design</p>
+      <h2 class="t-1 words">A case, not a safe.</h2>
+      <ul class="callouts" style="margin-top:32px">
+        <li><span class="k">A</span><div><h3 class="t-3">Hinged front cover</h3></div></li>
+        <li><span class="k">B</span><div><h3 class="t-3">Replaceable hinge pin</h3></div></li>
+        <li><span class="k">C</span><div><h3 class="t-3">Release tab</h3></div></li>
+        <li><span class="k">D</span><div><h3 class="t-3">Call window</h3></div></li>
+      </ul>
+    </div>
+    <figure style="margin:0;color:#cfd5da" class="clip">
+      <svg class="drawing" id="homeFront" viewBox="0 0 520 470" role="img" aria-label="Front drawing of the Focus Case with callouts A to D"></svg>
+      <figcaption class="concept" style="margin-top:12px">Concept drawing. Dimensions and materials are not final.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="band dark" id="how">
+  <div class="wrap">
+    <div class="split wide-r mid">
+      <div>
+        <p class="label">How it works</p>
+        <h2 class="t-1 words">One hinge. One latch. One decision.</h2>
+        <p class="lede mute" style="margin-top:24px">Drag to try it.</p>
+      </div>
+      <figure style="margin:0;color:#cfd5da" class="elev clip">
+        <svg class="drawing" id="elev" viewBox="70 70 470 340" role="img" aria-label="End-view drawing of the case with the cover at the selected angle"></svg>
+        <div class="range" style="color:#eef0f2"><label for="elevAngle">Cover angle</label><input type="range" id="elevAngle" min="0" max="120" value="120" step="1"><output id="elevOut" class="num" for="elevAngle">120°</output></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CALLS -->
+<section class="band paper" id="calls">
+  <div class="wrap split mid">
+    <div>
+      <p class="label">Two covers</p>
+      <h2 class="t-1 words" style="margin-bottom:24px">Focused, not unreachable.</h2>
+      <p class="mute">The window cover still shows who's calling. <span class="small">(Still being tested.)</span></p>
+      <div class="seg" role="group" aria-label="Cover variant" style="margin-top:12px" id="variantSeg">
+        <button type="button" aria-pressed="true" data-v="opaque"><span>Opaque cover</span></button>
+        <button type="button" aria-pressed="false" data-v="window"><span>Call-access window</span></button>
+      </div>
+    </div>
+    <figure style="margin:0;color:var(--ink)" class="clip">
+      <svg class="drawing" id="variantFig" viewBox="0 0 520 470" role="img" aria-label="Front view of the selected cover"></svg>
+    </figure>
+  </div>
+</section>
+
+<!-- MOMENTS: horizontal scroll -->
+<section class="mo" id="moments" aria-labelledby="moTitle">
+  <div class="mo-pin">
+    <div class="mo-track" id="moTrack">
+      <div class="mo-intro">
+        <h2 id="moTitle" class="t-1">For the hours that matter.</h2>
+        <span class="mo-hint" aria-hidden="true">Keep scrolling →</span>
+      </div>
+      <article class="mo-panel" style="--bg:#a9a9a9;--ink:#0b0c0d">
+        <span class="mo-big" aria-hidden="true">19:00</span>
+        <figure class="mo-shot"><img data-shot="0" alt="LOCKIN Focus Case closed, concept render" width="900" height="900"></figure>
+        <div class="mo-copy"><span class="mo-k">Homework</span><h3>Close the cover.<br>Open the book.</h3></div>
+      </article>
+      <article class="mo-panel dk" style="--bg:#3b3b3b;--ink:#ffffff">
+        <span class="mo-big" aria-hidden="true">21:30</span>
+        <figure class="mo-shot"><img data-shot="1" alt="LOCKIN Focus Case with the cover open, concept render" width="900" height="900"></figure>
+        <div class="mo-copy"><span class="mo-k">Revision</span><h3>Forty-five minutes. One goal.</h3></div>
+      </article>
+      <article class="mo-panel" style="--bg:#b8e6e9;--ink:#0b0c0d">
+        <span class="mo-big" aria-hidden="true">Exams</span>
+        <figure class="mo-shot"><img data-shot="2" alt="LOCKIN with the call-access window cover, concept render" width="900" height="900"></figure>
+        <div class="mo-copy"><span class="mo-k">Exam week</span><h3>Still see who's calling.</h3></div>
+      </article>
+      <article class="mo-panel dk" style="--bg:#1530b8;--ink:#ffffff">
+        <span class="mo-big" aria-hidden="true">23:00</span>
+        <figure class="mo-shot"><img data-shot="3" alt="LOCKIN Focus Case nearly closed, concept render" width="900" height="900"></figure>
+        <div class="mo-copy"><span class="mo-k">Late night</span><h3>The last scroll can wait.</h3></div>
+      </article>
+    </div>
+    <div class="mo-ui"><span class="mo-count"><b id="moNum">01</b> / 04</span><div class="mo-bar"><i id="moBar"></i></div></div>
+  </div>
+</section>
+
+<section class="mq mq-alt" aria-hidden="true">
+  <div class="mq-row" data-dir="-1"><div class="mq-track"><span>Take it apart</span><i></i><span class="o">Put it back</span><i></i><span>Take it apart</span><i></i><span class="o">Put it back</span><i></i></div></div>
+</section>
+
+<!-- 3D EXPLORER -->
+<section id="explore" aria-label="3D Explorer">
+  <div class="ex">
+    <div class="ex-view" id="exView">
+      <canvas id="exCanvas" aria-label="Interactive 3D model of the LOCKIN Focus Case. Drag to rotate, select a part to learn about it." tabindex="0"></canvas>
+      <div class="ex-load" id="exLoad"><span>Preparing the studio</span><i></i></div>
+      <div class="ex-hud">
+        <div><h2 class="t-2">Take it apart.</h2><p class="concept" style="margin:6px 0 0"><b>Concept model.</b> Not final dimensions or materials.</p></div>
+      </div>
+      <div class="ex-cap" id="exCap" aria-live="polite"></div>
+      <p class="ex-hint" id="exHint">Drag to rotate · Click the model, then scroll to zoom</p>
+    </div>
+    <aside class="ex-panel dark-ui" aria-label="Explorer controls" data-lenis-prevent>
+      <div>
+        <h2>View</h2>
+        <div class="seg" role="group" aria-label="Render mode" id="exMode"><button type="button" aria-pressed="true" data-m="solid"><span>Solid</span></button><button type="button" aria-pressed="false" data-m="xray"><span>X-ray</span></button></div>
+      </div>
+      <div>
+        <h2>Cover</h2>
+        <div class="seg" role="group" aria-label="Cover variant" id="exVar"><button type="button" aria-pressed="true" data-v="opaque"><span>Opaque</span></button><button type="button" aria-pressed="false" data-v="window"><span>Call window</span></button></div>
+      </div>
+      <div>
+        <div class="ex-row"><label for="exExplode">Assembled to exploded</label><output id="exExplodeOut" for="exExplode">0%</output></div>
+        <input type="range" id="exExplode" min="0" max="100" value="0" style="color:#eef0f2">
+        <div class="ex-row"><label for="exHinge">Hinge angle</label><output id="exHingeOut" for="exHinge">0°</output></div>
+        <input type="range" id="exHinge" min="0" max="120" value="0" style="color:#eef0f2">
+      </div>
+      <div class="ex-btns">
+        <button class="btn" type="button" id="exAnim" style="color:#eef0f2"><span>Animate hinge</span></button>
+        <button class="btn" type="button" id="exReset" style="color:#eef0f2"><span>Reset camera</span></button>
+        <button class="btn red" type="button" id="exTour"><span>Guided tour</span></button>
+        <button class="btn" type="button" id="exChal" style="color:#eef0f2"><span>Assembly challenge</span></button>
+      </div>
+      <div class="chal" id="chal" aria-live="polite"></div>
+      <div>
+        <h2>Components</h2>
+        <ul class="parts" id="exParts"></ul>
+      </div>
+      <div class="info" id="exInfo" aria-live="polite"><h3>Select a component</h3><p>Choose a part from the list or click it in the model.</p></div>
+    </aside>
+  </div>
+</section>
+
+<!-- APP -->
+<section class="band dark" id="app">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:clamp(40px,5vw,64px)">
+      <h2 class="t-1 words">The app plans the hour.</h2>
+      <p class="lede mute rv">Tap around. It works.</p>
+    </div>
+    <div class="split wide-l" style="align-items:start">
+      <div class="app-stage clip">
+        <div class="phone" id="appPhone" data-tilt>
+          <div class="screen">
+            <div class="sb"><span id="appClock">21:00</span><span class="ic"><i></i></span></div>
+            <div class="scr-body">
+              <div class="scr-view on" data-s="focus">
+                <p class="scr-sub" style="margin-bottom:0">Focus session</p>
+                <p class="scr-title" id="fGoal">Chemistry, chapter 6</p>
+                <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#24292d" stroke-width="5"/><circle id="fRing" cx="50" cy="50" r="44" fill="none" stroke="#e8251a" stroke-width="5" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0"/></svg><div class="clock"><b id="fTime">45:00</b><span id="fState">Ready</span></div></div>
+                <div class="chips" role="group" aria-label="Session length" id="fPresets"><button class="chip" type="button" aria-pressed="false" data-m="25">25 min</button><button class="chip" type="button" aria-pressed="true" data-m="45">45 min</button><button class="chip" type="button" aria-pressed="false" data-m="90">90 min</button></div>
+                <div class="goal"><div class="row"><div><b>Cover check-in</b><span id="fCheckTxt">Tap when your cover is closed</span></div><button type="button" class="chk" id="fCheck" aria-pressed="false">Closed</button></div></div>
+                <div class="ctrl"><button type="button" class="go" id="fGo">Start</button><button type="button" class="sec" id="fReset">Reset</button></div>
+              </div>
+              <div class="scr-view" data-s="stats">
+                <p class="scr-sub" style="margin-bottom:0">This week</p>
+                <p class="scr-title">12 h 05 min focused</p>
+                <div class="kpis"><div><b>18</b><span>sessions</span></div><div><b>40 min</b><span>average</span></div><div><b>7 days</b><span>streak</span></div></div>
+                <div class="bars" id="sBars"></div>
+                <div class="bars-x"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+                <ul class="list"><li><div><b>Most focused</b><span>Sunday afternoon</span></div><span class="v">3 h 05</span></li><li><div><b>Breaks taken</b><span>Planned vs taken</span></div><span class="v">14 / 15</span></li></ul>
+                <div class="note-pill">Sample data.</div>
+              </div>
+              <div class="scr-view" data-s="history">
+                <p class="scr-sub" style="margin-bottom:0">Session history</p>
+                <p class="scr-title">Recent</p>
+                <ul class="list" id="hList"></ul>
+                <div class="note-pill">Sample data.</div>
+              </div>
+              <div class="scr-view" data-s="plan">
+                <p class="scr-sub" style="margin-bottom:0">Tuesday</p>
+                <p class="scr-title">Study plan</p>
+                <div class="tl" id="plan"></div>
+                <div class="note-pill">Break reminders built in.</div>
+              </div>
+              <div class="scr-view" data-s="contacts">
+                <p class="scr-sub" style="margin-bottom:0">During focus</p>
+                <p class="scr-title">Essential contacts</p>
+                <ul class="list" id="cList"></ul>
+                <div class="note-pill">Choose who can still reach you.</div>
+              </div>
+            </div>
+            <div class="tabbar" role="tablist" aria-label="App screens" id="tabbar"></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <ul class="feat" role="tablist" aria-label="App features" id="feat"></ul>
+        <p class="concept" style="margin-top:28px"><b>Prototype.</b> The app doesn't lock the case.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section class="band" id="specs">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-1 words">By the numbers.</h2>
+    </div>
+    <div class="spec-grid clip">
+      <div><b class="num" data-count>~120°</b><span>Opening angle</span></div>
+      <div><b>0</b><span>Batteries</span></div>
+      <div><b>2</b><span>Cover options</span></div>
+      <div><b data-count>6</b><span>Replaceable parts</span></div>
+    </div>
+    <p class="small mute" style="margin-top:24px">Concept in development. Not for sale.</p>
+  </div>
+</section>
+
+<!-- Campaign and team -->
+<section class="band dark campaign" id="campaign" aria-labelledby="campaign-title">
+  <div class="wrap">
+    <div class="campaign-heading">
+      <h2 class="t-1" id="campaign-title">The LockIn ad.</h2>
+      <a class="campaign-original" href="assets/campaign/lockin-advertisement.pdf" target="_blank" rel="noopener">Open original PDF <span aria-hidden="true">↗</span></a>
+    </div>
+    <img class="campaign-still" src="assets/campaign/campaign-still.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A student sits up on a dorm bed in the opening image of the LockIn advertisement.">
+  </div>
+</section>
+
+<section class="band team" id="team" aria-labelledby="team-title">
+  <div class="wrap team-layout">
+    <header class="team-heading">
+      <p>Hangzhou Hawks</p>
+      <h2 id="team-title">Meet the team.</h2>
+    </header>
+    <ul class="team-roster">
+          <li>
+            <figure>
+              <img src="assets/team/kelly-xu.png" alt="" width="307" height="386" loading="lazy" decoding="async">
+              <figcaption><h3>Kelly Xu</h3><p>CTO</p></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="assets/team/caroline-sheng.png" alt="" width="309" height="386" loading="lazy" decoding="async">
+              <figcaption><h3>Caroline Sheng</h3><p>Head of Marketing</p></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="assets/team/malinda-tong.png" alt="" width="309" height="386" loading="lazy" decoding="async">
+              <figcaption><h3>Malinda Tong</h3><p>CFO</p></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="assets/team/darren-jiang.png" alt="" width="307" height="402" loading="lazy" decoding="async">
+              <figcaption><h3>Darren Jiang</h3><p>CEO</p></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="assets/team/adrian-li.png" alt="" width="307" height="402" loading="lazy" decoding="async">
+              <figcaption><h3>Adrian Li</h3><p>Chairman</p></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="assets/team/torres-sze.png" alt="" width="310" height="396" loading="lazy" decoding="async">
+              <figcaption><h3>Torres Sze</h3><p>COO</p></figcaption>
+            </figure>
+          </li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band" id="faq">
+  <div class="wrap faq-grid">
+    <div><h2 class="t-1 words">Questions.</h2></div>
+    <div class="faqs">
+      <details><summary>Does it lock my phone?<i aria-hidden="true"></i></summary><div class="ans"><p>No. The red tab always opens it.</p></div></details>
+      <details><summary>Can I still get calls?<i aria-hidden="true"></i></summary><div class="ans"><p>Yes, your phone stays with you. The window cover shows who's calling.</p></div></details>
+      <details><summary>Does it need charging?<i aria-hidden="true"></i></summary><div class="ans"><p>No. There are no electronics in it.</p></div></details>
+      <details><summary>Can I buy one?<i aria-hidden="true"></i></summary><div class="ans"><p>Not yet. Register interest to hear about prototype testing.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER INTEREST -->
+<section class="band steel" id="interest">
+  <div class="wrap split wide-r">
+    <div>
+      <h2 class="t-1">Be first to try it.</h2>
+      <p class="lede" style="margin-top:20px">Hear about prototype testing. Nothing to pay.</p>
+    </div>
+    <div>
+      <form class="form" id="form" name="interest" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="interest">
+        <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+        <div class="field"><fieldset><legend>I am a</legend>
+          <div class="roles">
+            <label><input type="radio" name="role" value="Student" id="r-student" checked><span>Student</span></label>
+            <label><input type="radio" name="role" value="Parent" id="r-parent"><span>Parent</span></label>
+            <label><input type="radio" name="role" value="Teacher" id="r-teacher"><span>Teacher</span></label>
+          </div></fieldset></div>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required><span class="err" id="e-name"></span></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></div>
+        <div class="actions"><button class="btn red" type="submit"><span>Register interest</span><span class="ar">→</span></button></div>
+      </form>
+      <div class="done-card" id="done" tabindex="-1">
+        <h2 class="t-2" id="doneH">Thank you.</h2>
+        <p style="margin-top:12px" id="doneP">This page is not yet connected to a database, so nothing has been sent. Copy your details and pass them to the LOCKIN team.</p>
+        <pre id="doneTxt"></pre>
+        <div class="actions"><button class="btn" type="button" id="copyBtn"><span>Copy details</span></button><button class="link" type="button" id="againBtn" style="background:none;border:0;border-bottom:1px solid;cursor:pointer;padding:0 0 2px">Start again</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p style="font:600 22px/1.2 var(--display);color:#fff;letter-spacing:-.02em;margin-bottom:12px">Lock in. Tune out.</p>
+        <p class="small" style="max-width:30em">A student project from the Hangzhou Hawks programme, CIS Hangzhou. Not for sale.</p>
+      </div>
+      <div><h2>Product</h2><ul><li><a href="#inside">Inside</a></li><li><a href="#how">How it works</a></li><li><a href="#explore">3D explorer</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="#app">App</a></li><li><a href="#moments">Moments</a></li><li><a href="#campaign">Advertisement</a></li><li><a href="#team">Meet the team</a></li><li><a href="#faq">FAQ</a></li><li><a href="#interest">Register interest</a></li></ul></div>
+    </div>
+    <div class="foot-mark" aria-hidden="true"><svg class="hg hg-f" viewBox="0 0 100 150" aria-hidden="true"><rect class="hg-bar" x="5" y="5" width="90" height="12" rx="5"/><rect class="hg-bar" x="5" y="133" width="90" height="12" rx="5"/><path class="hg-glass" d="M17 17C17 52 44 62 44 75C44 88 17 98 17 133M83 17C83 52 56 62 56 75C56 88 83 98 83 133"/><path class="hg-top" d="M27 44H73C69 57 55 64 50 70C45 64 31 57 27 44Z"/><path class="hg-bot" d="M50 104C55 112 69 117 75 125H25C31 117 45 112 50 104Z"/><line class="hg-stream" x1="50" y1="72" x2="50" y2="122"/></svg><div><p class="word"><span>l</span><span>o</span><span>c</span><span>k</span><span>i</span><span>n</span></p><p class="foot-cn" lang="zh-Hans">锁定</p></div></div>
+    <div class="foot-bot"><span>Renders and app screens are illustrative.</span><span>Hangzhou, China</span></div>
+  </div>
+</footer>
+<button class="backtop" id="backTop" type="button" aria-label="Back to top">↑</button>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/model.js?v=70"></script>
+<script src="js/drawings.js?v=70"></script>
+<script src="js/hero.js?v=70"></script>
+<script src="js/story.js?v=70"></script>
+<script src="js/explorer.js?v=70"></script>
+<script src="js/site.js?v=71"></script>
+<script src="js/fx.js?v=70"></script>
+</body>
+</html>
